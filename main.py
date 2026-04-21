@@ -10,7 +10,7 @@ INITIAL_PRICE = 100.0
 NUM_AGENTS = 50
 PRICE_SENSITIVITY = 0.1  # How much volume affects price
 VOLATILITY = 0.05
-N_VIEW = 100           # Number of candles to show
+N_VIEW = 400           # Number of candles to show
 
 
 

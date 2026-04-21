@@ -5,7 +5,7 @@ namespace py = pybind11;
 
 PYBIND11_MODULE(stocksim, m) {
   py::class_<MarketSimulation>(m, "MarketSimulation")
-      .def(py::init<>())
+      .def(py::init<float>(), py::arg("initial_price") = 100.0f)
       .def("generate_candle", &MarketSimulation::generate_candle);
   py::class_<Candle>(m, "Candle")
       .def(py::init<>())
