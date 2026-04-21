@@ -4,17 +4,18 @@ import mplfinance as mpf
 import matplotlib.animation as animation
 from datetime import datetime, timedelta
 from stocksim import MarketSimulation,Candle
+import numpy as np
 
 # --- Simulation Parameters ---
 INITIAL_PRICE = 100.0
 NUM_AGENTS = 50
 PRICE_SENSITIVITY = 0.1  # How much volume affects price
 VOLATILITY = 0.05
-N_VIEW = 400           # Number of candles to show
+N_VIEW = 250           # Number of candles to show
 
 
 
-market = MarketSimulation();
+market = MarketSimulation(initial_price=INITIAL_PRICE, seed=np.random.randint(0,1000))
 
 def generate_candle():
     global prices
@@ -32,7 +33,7 @@ def generate_candle():
             'High': high_p,
             'Low': low_p,
             'Close': close_p,
-            'Volume': total_volume # Simulated volume
+            'Volume': total_volume 
         }
     return point
 

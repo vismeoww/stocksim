@@ -26,6 +26,7 @@ find_package(pybind11 CONFIG REQUIRED)
 # 4. Build your module
 pybind11_add_module(stocksim 
   src/lib.cpp 
+  src/agent.cpp
   src/bindings.cpp
 )
 target_include_directories(stocksim PRIVATE include)

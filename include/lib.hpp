@@ -1,7 +1,9 @@
 #pragma once
 
-#include <vector>
 #include <random>
+#include <vector>
+
+#include "agent.hpp"
 
 struct Candle {
   double open;
@@ -9,22 +11,12 @@ struct Candle {
   double low;
   double close;
   double volume;
-};
-
-enum Strategy { TREND, REVERT, NOISE };
-
-class Agent {
-public:
-  Agent(Strategy strategy) : strategy(strategy) {}
-  Strategy strategy;
-  float holdings;
-  float cash;
-  int get_order(const std::vector<float> &price_history);
+  int demand;
 };
 
 class MarketSimulation {
 public:
-  MarketSimulation(float initial_price);
+  MarketSimulation(float initial_price, int seed);
   float current_price;
   Candle generate_candle();
 
@@ -38,6 +30,7 @@ private:
   std::vector<int> agent_orders;
   int step = 0;
   // normal distribution
-  static std::mt19937 gen; // Mersenne Twister engine
-  std::normal_distribution<float> distribution{0, VOLATILITY};
+  std::mt19937 gen; // Mersenne Twister engine
+  std::normal_distribution<float> volatility_normal_dist{0, VOLATILITY};
+  std::uniform_int_distribution<int> agent_seed_select{0, 100};
 };
