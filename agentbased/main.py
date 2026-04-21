@@ -30,10 +30,13 @@ def generate_candle():
     open_p = prices[-1]
     high_p = open_p
     low_p = open_p
+    total_volume = 0
     for _ in range(ITER):
         # 1. Collect all orders (Sum of Demand)
         # Positive = Buy demand, Negative = Sell pressure
-        net_demand = sum(a.get_order(prices) for a in agents)
+        orders = [a.get_order(prices) for a in agents]
+        net_demand = sum(orders)
+        total_volume += sum(abs(o) for o in orders)
         # 2. Price Discovery Logic
         # Price Change = (Net Demand * Sensitivity) + Random Noise
         change = (net_demand * PRICE_SENSITIVITY) + np.random.normal(0, VOLATILITY)
@@ -49,7 +52,7 @@ def generate_candle():
             'High': high_p,
             'Low': low_p,
             'Close': close_p,
-            'Volume': np.random.randint(100, 1000) # Simulated volume
+            'Volume': total_volume # Simulated volume
         }
     return point
 

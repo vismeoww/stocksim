@@ -21,4 +21,4 @@ class Agent:
             avg = sum(price_history[-5:]) / 5
             return 1 if current_price < avg else -1
         
-        return random.choice([-1, 1]) # Noise
+        return random.choice([-1,0, 1]) # Noise
